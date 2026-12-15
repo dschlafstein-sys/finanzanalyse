@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Finanzanalyse</title>
+<meta name="description" content="Weltweite Finanznachrichten, Kurse und Wirtschaftsdaten automatisch ausgewertet: Marktlage, Chancen und Risiken.">
+<meta name="theme-color" content="#111111">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Finanzanalyse">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="hd">
+    <h1>Weltmärkte</h1>
+    <div class="stand" id="stand">lädt …</div>
+    <button id="reload" class="icon" aria-label="Neu laden" title="Neu laden">↻</button>
+  </div>
+  <nav id="nav">
+    <a href="#ueberblick" data-v="ueberblick">Überblick</a>
+    <a href="#chancen" data-v="chancen">Chancen &amp; Risiken</a>
+    <a href="#maerkte" data-v="maerkte">Märkte</a>
+    <a href="#news" data-v="news">Nachrichten</a>
+    <a href="#makro" data-v="makro">Makro</a>
+    <a href="#quellen" data-v="quellen">Quellen</a>
+  </nav>
+</header>
+<main id="main"><p class="load">Daten werden geladen …</p></main>
+<div id="detail" class="sheet" hidden></div>
+<footer>Automatische, regelbasierte Analyse öffentlich verfügbarer Nachrichten, Kurse und Wirtschaftsdaten. Keine Anlageberatung und keine Kauf- oder Verkaufsempfehlung. Kurse von Yahoo Finance, Makrodaten von FRED (St. Louis Fed).</footer>
+<script src="app.js"></script>
+</body>
+</html>
