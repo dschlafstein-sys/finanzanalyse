@@ -171,23 +171,25 @@ def load_prices(tickers: list, period: str = "2y") -> tuple[pd.DataFrame, pd.Dat
     return close, vol, missing
 
 
-def fetch_fred(series_id: str, timeout: int = 45) -> pd.Series:
-    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
-    last = None
-    for attempt in range(3):
-        try:
-            r = requests.get(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "text/csv"}, timeout=timeout)
-            r.raise_for_status()
-            break
-        except Exception as ex:  # noqa: BLE001
-            last = ex
-            time.sleep(3 * (attempt + 1))
-    else:
-        raise last
+def fetch_fred(series_id: str) -> pd.Series:
+    """Mit FRED_API_KEY ueber die offizielle API (zuverlaessig), sonst ueber den CSV-Export."""
+    import os
+    key = os.environ.get("FRED_API_KEY", "").strip()
+    if key:
+        r = requests.get("https://api.stlouisfed.org/fred/series/observations",
+                         params={"series_id": series_id, "api_key": key, "file_type": "json",
+                                 "observation_start": "2018-01-01"}, timeout=30)
+        r.raise_for_status()
+        obs = r.json()["observations"]
+        s = pd.Series([pd.to_numeric(o["value"], errors="coerce") for o in obs],
+                      index=pd.to_datetime([o["date"] for o in obs]))
+        return s.dropna().rename(series_id)
+    r = requests.get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}",
+                     headers={"User-Agent": "Mozilla/5.0", "Accept": "text/csv"}, timeout=12)
+    r.raise_for_status()
     df = pd.read_csv(io.StringIO(r.text))
-    date_col = df.columns[0]
     s = pd.to_numeric(df[df.columns[1]], errors="coerce")
-    s.index = pd.to_datetime(df[date_col])
+    s.index = pd.to_datetime(df[df.columns[0]])
     return s.dropna().rename(series_id)
 
 
@@ -199,8 +201,12 @@ def load_macro(series: list) -> tuple[dict, pd.DataFrame]:
         except Exception as ex:  # noqa: BLE001
             return m["id"], None, f"Fehler: {type(ex).__name__}"
 
-    with ThreadPoolExecutor(max_workers=2) as ex:
-        res = list(ex.map(one, series))
+    # erst eine Reihe testen; ist FRED nicht erreichbar, nicht alle einzeln abwarten
+    first = one(series[0])
+    if first[1] is None:
+        return {}, pd.DataFrame([{"Reihe": m["id"], "Status": first[2]} for m in series])
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        res = [first] + list(ex.map(one, series[1:]))
     data = {sid: s for sid, s, _ in res if s is not None}
     status = pd.DataFrame([{"Reihe": sid, "Status": st} for sid, _, st in res])
     return data, status

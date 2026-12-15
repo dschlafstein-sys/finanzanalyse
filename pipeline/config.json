@@ -649,12 +649,6 @@
       "r": "USA"
     },
     {
-      "n": "Yahoo Finance",
-      "u": "https://finance.yahoo.com/rss/topstories",
-      "l": "en",
-      "r": "USA"
-    },
-    {
       "n": "Investing.com",
       "u": "https://www.investing.com/rss/news.rss",
       "l": "en",
@@ -679,12 +673,6 @@
       "r": "UK"
     },
     {
-      "n": "The Guardian Business",
-      "u": "https://www.theguardian.com/business/rss",
-      "l": "en",
-      "r": "UK"
-    },
-    {
       "n": "Nikkei Asia",
       "u": "https://asia.nikkei.com/rss/feed/nar",
       "l": "en",
@@ -701,12 +689,6 @@
       "u": "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms",
       "l": "en",
       "r": "Indien"
-    },
-    {
-      "n": "CoinDesk",
-      "u": "https://www.coindesk.com/arc/outboundfeeds/rss/?outputType=xml",
-      "l": "en",
-      "r": "Global"
     },
     {
       "n": "US-Notenbank Fed",
@@ -823,14 +805,14 @@
       "r": "Deutschland"
     },
     {
-      "n": "Google News: Reuters Business",
-      "u": "https://news.google.com/rss/search?q=site:reuters.com+business+OR+markets+when:2d&hl=en-US&gl=US&ceid=US:en",
+      "n": "Google News: Bloomberg Markets",
+      "u": "https://news.google.com/rss/search?q=site:bloomberg.com+markets+when:2d&hl=en-US&gl=US&ceid=US:en",
       "l": "en",
       "r": "Global"
     },
     {
-      "n": "Google News: Bloomberg Markets",
-      "u": "https://news.google.com/rss/search?q=site:bloomberg.com+markets+when:2d&hl=en-US&gl=US&ceid=US:en",
+      "n": "Google News: Krypto",
+      "u": "https://news.google.com/rss/search?q=bitcoin+OR+crypto+when:2d&hl=en-US&gl=US&ceid=US:en",
       "l": "en",
       "r": "Global"
     }
