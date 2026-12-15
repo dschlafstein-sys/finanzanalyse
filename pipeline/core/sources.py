@@ -171,10 +171,19 @@ def load_prices(tickers: list, period: str = "2y") -> tuple[pd.DataFrame, pd.Dat
     return close, vol, missing
 
 
-def fetch_fred(series_id: str, timeout: int = 15) -> pd.Series:
+def fetch_fred(series_id: str, timeout: int = 45) -> pd.Series:
     url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
-    r = requests.get(url, headers=UA, timeout=timeout)
-    r.raise_for_status()
+    last = None
+    for attempt in range(3):
+        try:
+            r = requests.get(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "text/csv"}, timeout=timeout)
+            r.raise_for_status()
+            break
+        except Exception as ex:  # noqa: BLE001
+            last = ex
+            time.sleep(3 * (attempt + 1))
+    else:
+        raise last
     df = pd.read_csv(io.StringIO(r.text))
     date_col = df.columns[0]
     s = pd.to_numeric(df[df.columns[1]], errors="coerce")
@@ -190,7 +199,7 @@ def load_macro(series: list) -> tuple[dict, pd.DataFrame]:
         except Exception as ex:  # noqa: BLE001
             return m["id"], None, f"Fehler: {type(ex).__name__}"
 
-    with ThreadPoolExecutor(max_workers=8) as ex:
+    with ThreadPoolExecutor(max_workers=2) as ex:
         res = list(ex.map(one, series))
     data = {sid: s for sid, s, _ in res if s is not None}
     status = pd.DataFrame([{"Reihe": sid, "Status": st} for sid, _, st in res])

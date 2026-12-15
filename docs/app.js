@@ -129,6 +129,7 @@ function news() {
 }
 
 function makro() {
+  if (!Object.keys(M).length) return '<h2>Makrodaten</h2><p class="mute">Die Makrodaten (FRED) waren beim letzten Lauf nicht erreichbar und werden beim nächsten Lauf erneut abgefragt.</p>';
   return `<h2>Makrodaten</h2><p class="mute">Letzte 5 Jahre. Quelle: FRED, Federal Reserve Bank of St. Louis.</p>
   <div class="grid">${Object.entries(M).map(([id, s]) => `<div><h3 style="font-size:18px">${esc(s.n)}</h3><div class="mute">aktuell ${nf(s.v[s.v.length - 1], 2)} (${esc(s.d[s.d.length - 1])})</div><svg class="chart line" data-m="${esc(id)}" style="height:180px"></svg></div>`).join('')}</div>`;
 }

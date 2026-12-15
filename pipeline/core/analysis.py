@@ -186,6 +186,11 @@ def market_regime(close: pd.DataFrame, macro: dict, news: pd.DataFrame, m: pd.Da
         pts = 0.6 if c < 0 else (0 if c < 0.5 else -0.3)
         signals.append(("US-Zinskurve 10J–2J", f"{c:+.2f} Pp", pts,
                         "negativ (invertiert) gilt historisch als Rezessionswarnung"))
+    elif "^TNX" in close and "^IRX" in close and close["^TNX"].dropna().size and close["^IRX"].dropna().size:
+        c = float(close["^TNX"].dropna().iloc[-1] - close["^IRX"].dropna().iloc[-1])
+        pts = 0.6 if c < 0 else (0 if c < 0.5 else -0.3)
+        signals.append(("US-Zinskurve 10J–3M", f"{c:+.2f} Pp", pts,
+                        "negativ (invertiert) gilt historisch als Rezessionswarnung"))
     if "BAMLH0A0HYM2" in macro and len(macro["BAMLH0A0HYM2"]):
         h = macro["BAMLH0A0HYM2"]
         lv = float(h.iloc[-1])
@@ -195,6 +200,13 @@ def market_regime(close: pd.DataFrame, macro: dict, news: pd.DataFrame, m: pd.Da
             pts = min(1, pts + 0.5)
         signals.append(("Hochzins-Risikoaufschlag", f"{lv:.2f} % ({chg:+.2f} in 3 Mon.)", pts,
                         "steigt, wenn Anleger Pleiten fürchten; über 5 % ist angespannt"))
+    elif "HYG" in close and "IEF" in close:
+        ratio = (close["HYG"] / close["IEF"]).dropna()
+        if len(ratio) > 64:
+            chg = float(ratio.iloc[-1] / ratio.iloc[-64] - 1)
+            pts = -0.3 if chg > 0.01 else (0 if chg > -0.02 else 1)
+            signals.append(("Kreditrisiko (Hochzins vs. Staatsanleihen)", f"{chg * 100:+.1f} % in 3 Mon.", pts,
+                            "fällt, wenn Anleger bei riskanten Anleihen nervös werden"))
     if "STLFSI4" in macro and len(macro["STLFSI4"]):
         f = float(macro["STLFSI4"].iloc[-1])
         signals.append(("Finanzstress-Index", f"{f:+.2f}", -0.5 if f < 0 else (0.3 if f < 1 else 1),

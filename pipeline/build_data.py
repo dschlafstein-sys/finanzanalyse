@@ -48,7 +48,7 @@ def main():
     news, feed_status = sources.load_news(cfg["feeds"], assets, fh)
     print(f"  {len(news)} Artikel", flush=True)
     print("Kurse …", flush=True)
-    tickers = list(dict.fromkeys([a["t"] for a in assets] + ["^VIX"]))
+    tickers = list(dict.fromkeys([a["t"] for a in assets] + ["^VIX", "^TNX", "^IRX", "IEF"]))
     close, _, missing = sources.load_prices(tickers)
     print(f"  {close.shape}", flush=True)
     print("Makro …", flush=True)

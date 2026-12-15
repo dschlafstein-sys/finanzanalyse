@@ -5,122 +5,882 @@
     "_info": "Optional. Ohne Keys laeuft alles mit freien Quellen. Finnhub (kostenlos nach Registrierung auf finnhub.io) liefert zusaetzliche Unternehmensnachrichten."
   },
   "assets": [
-    {"t": "^GSPC", "n": "S&P 500", "k": "Indizes", "r": "USA", "kw": ["S&P 500", "Wall Street", "US-Börsen", "US stocks"]},
-    {"t": "^NDX", "n": "Nasdaq 100", "k": "Indizes", "r": "USA", "kw": ["Nasdaq"]},
-    {"t": "^DJI", "n": "Dow Jones", "k": "Indizes", "r": "USA", "kw": ["Dow Jones", "Dow "]},
-    {"t": "^GDAXI", "n": "DAX", "k": "Indizes", "r": "Deutschland", "kw": ["DAX"]},
-    {"t": "^STOXX50E", "n": "Euro Stoxx 50", "k": "Indizes", "r": "Europa", "kw": ["Euro Stoxx", "European shares", "europäische Börsen"]},
-    {"t": "^FTSE", "n": "FTSE 100", "k": "Indizes", "r": "UK", "kw": ["FTSE"]},
-    {"t": "^FCHI", "n": "CAC 40", "k": "Indizes", "r": "Frankreich", "kw": ["CAC 40"]},
-    {"t": "^N225", "n": "Nikkei 225", "k": "Indizes", "r": "Japan", "kw": ["Nikkei"]},
-    {"t": "^HSI", "n": "Hang Seng", "k": "Indizes", "r": "Hongkong", "kw": ["Hang Seng", "Hong Kong stocks"]},
-    {"t": "000001.SS", "n": "Shanghai Composite", "k": "Indizes", "r": "China", "kw": ["Shanghai", "China stocks", "chinesische Aktien"]},
-    {"t": "^BSESN", "n": "Sensex", "k": "Indizes", "r": "Indien", "kw": ["Sensex", "Nifty"]},
-    {"t": "^BVSP", "n": "Bovespa", "k": "Indizes", "r": "Brasilien", "kw": ["Bovespa", "Brazil"]},
-
-    {"t": "XLK", "n": "US Technologie", "k": "Sektoren", "r": "USA", "kw": ["tech stocks", "Technologiewerte", "chip stocks", "Chipwerte"]},
-    {"t": "XLF", "n": "US Finanzen", "k": "Sektoren", "r": "USA", "kw": ["bank stocks", "Bankaktien", "banks"]},
-    {"t": "XLE", "n": "US Energie", "k": "Sektoren", "r": "USA", "kw": ["energy stocks", "Energiewerte"]},
-    {"t": "XLV", "n": "US Gesundheit", "k": "Sektoren", "r": "USA", "kw": ["healthcare", "pharma", "Pharma"]},
-    {"t": "XLI", "n": "US Industrie", "k": "Sektoren", "r": "USA", "kw": ["industrials", "Industriewerte"]},
-    {"t": "XLY", "n": "US Zyklischer Konsum", "k": "Sektoren", "r": "USA", "kw": ["retail", "Einzelhandel", "consumer spending"]},
-    {"t": "XLP", "n": "US Basiskonsum", "k": "Sektoren", "r": "USA", "kw": ["consumer staples"]},
-    {"t": "XLU", "n": "US Versorger", "k": "Sektoren", "r": "USA", "kw": ["utilities", "Versorger"]},
-    {"t": "XLRE", "n": "US Immobilien", "k": "Sektoren", "r": "USA", "kw": ["real estate", "Immobilien", "REIT"]},
-
-    {"t": "GC=F", "n": "Gold", "k": "Rohstoffe", "r": "Global", "kw": ["gold", "Goldpreis"]},
-    {"t": "SI=F", "n": "Silber", "k": "Rohstoffe", "r": "Global", "kw": ["silver", "Silber"]},
-    {"t": "BZ=F", "n": "Brent-Öl", "k": "Rohstoffe", "r": "Global", "kw": ["oil", "crude", "Brent", "Ölpreis", "Opec"]},
-    {"t": "NG=F", "n": "Erdgas (US)", "k": "Rohstoffe", "r": "Global", "kw": ["natural gas", "Erdgas", "Gaspreis", "LNG"]},
-    {"t": "HG=F", "n": "Kupfer", "k": "Rohstoffe", "r": "Global", "kw": ["copper", "Kupfer"]},
-
-    {"t": "EURUSD=X", "n": "EUR/USD", "k": "Devisen", "r": "Global", "kw": ["euro", "Euro", "dollar", "Dollar"]},
-    {"t": "USDJPY=X", "n": "USD/JPY", "k": "Devisen", "r": "Global", "kw": ["yen", "Yen"]},
-    {"t": "GBPUSD=X", "n": "GBP/USD", "k": "Devisen", "r": "Global", "kw": ["sterling", "Pfund"]},
-    {"t": "BTC-USD", "n": "Bitcoin", "k": "Krypto", "r": "Global", "kw": ["bitcoin", "Bitcoin", "crypto", "Krypto"]},
-    {"t": "ETH-USD", "n": "Ethereum", "k": "Krypto", "r": "Global", "kw": ["ethereum", "Ether"]},
-
-    {"t": "TLT", "n": "US-Staatsanleihen 20J+", "k": "Anleihen", "r": "USA", "kw": ["Treasury", "treasuries", "bond yields", "Anleihen", "Renditen"]},
-    {"t": "HYG", "n": "US-Hochzinsanleihen", "k": "Anleihen", "r": "USA", "kw": ["junk bonds", "high yield", "Hochzins"]},
-
-    {"t": "AAPL", "n": "Apple", "k": "Aktien", "r": "USA", "kw": ["Apple", "iPhone"]},
-    {"t": "MSFT", "n": "Microsoft", "k": "Aktien", "r": "USA", "kw": ["Microsoft"]},
-    {"t": "NVDA", "n": "Nvidia", "k": "Aktien", "r": "USA", "kw": ["Nvidia"]},
-    {"t": "AMZN", "n": "Amazon", "k": "Aktien", "r": "USA", "kw": ["Amazon"]},
-    {"t": "GOOGL", "n": "Alphabet", "k": "Aktien", "r": "USA", "kw": ["Alphabet", "Google"]},
-    {"t": "META", "n": "Meta", "k": "Aktien", "r": "USA", "kw": ["Meta Platforms", "Facebook", "Meta "]},
-    {"t": "TSLA", "n": "Tesla", "k": "Aktien", "r": "USA", "kw": ["Tesla"]},
-    {"t": "AVGO", "n": "Broadcom", "k": "Aktien", "r": "USA", "kw": ["Broadcom"]},
-    {"t": "JPM", "n": "JPMorgan", "k": "Aktien", "r": "USA", "kw": ["JPMorgan", "JP Morgan"]},
-    {"t": "LLY", "n": "Eli Lilly", "k": "Aktien", "r": "USA", "kw": ["Eli Lilly", "Lilly"]},
-    {"t": "XOM", "n": "ExxonMobil", "k": "Aktien", "r": "USA", "kw": ["Exxon"]},
-    {"t": "TSM", "n": "TSMC", "k": "Aktien", "r": "Taiwan", "kw": ["TSMC", "Taiwan Semiconductor"]},
-    {"t": "ASML.AS", "n": "ASML", "k": "Aktien", "r": "Niederlande", "kw": ["ASML"]},
-    {"t": "SAP.DE", "n": "SAP", "k": "Aktien", "r": "Deutschland", "kw": ["SAP"]},
-    {"t": "SIE.DE", "n": "Siemens", "k": "Aktien", "r": "Deutschland", "kw": ["Siemens"]},
-    {"t": "ALV.DE", "n": "Allianz", "k": "Aktien", "r": "Deutschland", "kw": ["Allianz"]},
-    {"t": "DTE.DE", "n": "Deutsche Telekom", "k": "Aktien", "r": "Deutschland", "kw": ["Telekom"]},
-    {"t": "RHM.DE", "n": "Rheinmetall", "k": "Aktien", "r": "Deutschland", "kw": ["Rheinmetall"]},
-    {"t": "MBG.DE", "n": "Mercedes-Benz", "k": "Aktien", "r": "Deutschland", "kw": ["Mercedes"]},
-    {"t": "BAS.DE", "n": "BASF", "k": "Aktien", "r": "Deutschland", "kw": ["BASF"]},
-    {"t": "MC.PA", "n": "LVMH", "k": "Aktien", "r": "Frankreich", "kw": ["LVMH"]},
-    {"t": "AIR.PA", "n": "Airbus", "k": "Aktien", "r": "Frankreich", "kw": ["Airbus"]},
-    {"t": "NOVO-B.CO", "n": "Novo Nordisk", "k": "Aktien", "r": "Dänemark", "kw": ["Novo Nordisk", "Wegovy"]},
-    {"t": "NESN.SW", "n": "Nestlé", "k": "Aktien", "r": "Schweiz", "kw": ["Nestlé", "Nestle"]},
-    {"t": "7203.T", "n": "Toyota", "k": "Aktien", "r": "Japan", "kw": ["Toyota"]},
-    {"t": "0700.HK", "n": "Tencent", "k": "Aktien", "r": "China", "kw": ["Tencent"]},
-    {"t": "BABA", "n": "Alibaba", "k": "Aktien", "r": "China", "kw": ["Alibaba"]}
+    {
+      "t": "^GSPC",
+      "n": "S&P 500",
+      "k": "Indizes",
+      "r": "USA",
+      "kw": [
+        "S&P 500",
+        "Wall Street",
+        "US-Börsen",
+        "US stocks"
+      ]
+    },
+    {
+      "t": "^NDX",
+      "n": "Nasdaq 100",
+      "k": "Indizes",
+      "r": "USA",
+      "kw": [
+        "Nasdaq"
+      ]
+    },
+    {
+      "t": "^DJI",
+      "n": "Dow Jones",
+      "k": "Indizes",
+      "r": "USA",
+      "kw": [
+        "Dow Jones",
+        "Dow "
+      ]
+    },
+    {
+      "t": "^GDAXI",
+      "n": "DAX",
+      "k": "Indizes",
+      "r": "Deutschland",
+      "kw": [
+        "DAX"
+      ]
+    },
+    {
+      "t": "^STOXX50E",
+      "n": "Euro Stoxx 50",
+      "k": "Indizes",
+      "r": "Europa",
+      "kw": [
+        "Euro Stoxx",
+        "European shares",
+        "europäische Börsen"
+      ]
+    },
+    {
+      "t": "^FTSE",
+      "n": "FTSE 100",
+      "k": "Indizes",
+      "r": "UK",
+      "kw": [
+        "FTSE"
+      ]
+    },
+    {
+      "t": "^FCHI",
+      "n": "CAC 40",
+      "k": "Indizes",
+      "r": "Frankreich",
+      "kw": [
+        "CAC 40"
+      ]
+    },
+    {
+      "t": "^N225",
+      "n": "Nikkei 225",
+      "k": "Indizes",
+      "r": "Japan",
+      "kw": [
+        "Nikkei"
+      ]
+    },
+    {
+      "t": "^HSI",
+      "n": "Hang Seng",
+      "k": "Indizes",
+      "r": "Hongkong",
+      "kw": [
+        "Hang Seng",
+        "Hong Kong stocks"
+      ]
+    },
+    {
+      "t": "000001.SS",
+      "n": "Shanghai Composite",
+      "k": "Indizes",
+      "r": "China",
+      "kw": [
+        "Shanghai",
+        "China stocks",
+        "chinesische Aktien"
+      ]
+    },
+    {
+      "t": "^BSESN",
+      "n": "Sensex",
+      "k": "Indizes",
+      "r": "Indien",
+      "kw": [
+        "Sensex",
+        "Nifty"
+      ]
+    },
+    {
+      "t": "^BVSP",
+      "n": "Bovespa",
+      "k": "Indizes",
+      "r": "Brasilien",
+      "kw": [
+        "Bovespa",
+        "Brazil"
+      ]
+    },
+    {
+      "t": "XLK",
+      "n": "US Technologie",
+      "k": "Sektoren",
+      "r": "USA",
+      "kw": [
+        "tech stocks",
+        "Technologiewerte",
+        "chip stocks",
+        "Chipwerte"
+      ]
+    },
+    {
+      "t": "XLF",
+      "n": "US Finanzen",
+      "k": "Sektoren",
+      "r": "USA",
+      "kw": [
+        "bank stocks",
+        "Bankaktien",
+        "banks"
+      ]
+    },
+    {
+      "t": "XLE",
+      "n": "US Energie",
+      "k": "Sektoren",
+      "r": "USA",
+      "kw": [
+        "energy stocks",
+        "Energiewerte"
+      ]
+    },
+    {
+      "t": "XLV",
+      "n": "US Gesundheit",
+      "k": "Sektoren",
+      "r": "USA",
+      "kw": [
+        "healthcare",
+        "pharma",
+        "Pharma"
+      ]
+    },
+    {
+      "t": "XLI",
+      "n": "US Industrie",
+      "k": "Sektoren",
+      "r": "USA",
+      "kw": [
+        "industrials",
+        "Industriewerte"
+      ]
+    },
+    {
+      "t": "XLY",
+      "n": "US Zyklischer Konsum",
+      "k": "Sektoren",
+      "r": "USA",
+      "kw": [
+        "retail",
+        "Einzelhandel",
+        "consumer spending"
+      ]
+    },
+    {
+      "t": "XLP",
+      "n": "US Basiskonsum",
+      "k": "Sektoren",
+      "r": "USA",
+      "kw": [
+        "consumer staples"
+      ]
+    },
+    {
+      "t": "XLU",
+      "n": "US Versorger",
+      "k": "Sektoren",
+      "r": "USA",
+      "kw": [
+        "utilities",
+        "Versorger"
+      ]
+    },
+    {
+      "t": "XLRE",
+      "n": "US Immobilien",
+      "k": "Sektoren",
+      "r": "USA",
+      "kw": [
+        "real estate",
+        "Immobilien",
+        "REIT"
+      ]
+    },
+    {
+      "t": "GC=F",
+      "n": "Gold",
+      "k": "Rohstoffe",
+      "r": "Global",
+      "kw": [
+        "gold",
+        "Goldpreis"
+      ]
+    },
+    {
+      "t": "SI=F",
+      "n": "Silber",
+      "k": "Rohstoffe",
+      "r": "Global",
+      "kw": [
+        "silver",
+        "Silber"
+      ]
+    },
+    {
+      "t": "BZ=F",
+      "n": "Brent-Öl",
+      "k": "Rohstoffe",
+      "r": "Global",
+      "kw": [
+        "oil",
+        "crude",
+        "Brent",
+        "Ölpreis",
+        "Opec"
+      ]
+    },
+    {
+      "t": "NG=F",
+      "n": "Erdgas (US)",
+      "k": "Rohstoffe",
+      "r": "Global",
+      "kw": [
+        "natural gas",
+        "Erdgas",
+        "Gaspreis",
+        "LNG"
+      ]
+    },
+    {
+      "t": "HG=F",
+      "n": "Kupfer",
+      "k": "Rohstoffe",
+      "r": "Global",
+      "kw": [
+        "copper",
+        "Kupfer"
+      ]
+    },
+    {
+      "t": "EURUSD=X",
+      "n": "EUR/USD",
+      "k": "Devisen",
+      "r": "Global",
+      "kw": [
+        "euro",
+        "Euro",
+        "dollar",
+        "Dollar"
+      ]
+    },
+    {
+      "t": "USDJPY=X",
+      "n": "USD/JPY",
+      "k": "Devisen",
+      "r": "Global",
+      "kw": [
+        "yen",
+        "Yen"
+      ]
+    },
+    {
+      "t": "GBPUSD=X",
+      "n": "GBP/USD",
+      "k": "Devisen",
+      "r": "Global",
+      "kw": [
+        "sterling",
+        "Pfund"
+      ]
+    },
+    {
+      "t": "BTC-USD",
+      "n": "Bitcoin",
+      "k": "Krypto",
+      "r": "Global",
+      "kw": [
+        "bitcoin",
+        "Bitcoin",
+        "crypto",
+        "Krypto"
+      ]
+    },
+    {
+      "t": "ETH-USD",
+      "n": "Ethereum",
+      "k": "Krypto",
+      "r": "Global",
+      "kw": [
+        "ethereum",
+        "Ether"
+      ]
+    },
+    {
+      "t": "TLT",
+      "n": "US-Staatsanleihen 20J+",
+      "k": "Anleihen",
+      "r": "USA",
+      "kw": [
+        "Treasury",
+        "treasuries",
+        "bond yields",
+        "Anleihen",
+        "Renditen"
+      ]
+    },
+    {
+      "t": "HYG",
+      "n": "US-Hochzinsanleihen",
+      "k": "Anleihen",
+      "r": "USA",
+      "kw": [
+        "junk bonds",
+        "high yield",
+        "Hochzins"
+      ]
+    },
+    {
+      "t": "AAPL",
+      "n": "Apple",
+      "k": "Aktien",
+      "r": "USA",
+      "kw": [
+        "Apple",
+        "iPhone"
+      ]
+    },
+    {
+      "t": "MSFT",
+      "n": "Microsoft",
+      "k": "Aktien",
+      "r": "USA",
+      "kw": [
+        "Microsoft"
+      ]
+    },
+    {
+      "t": "NVDA",
+      "n": "Nvidia",
+      "k": "Aktien",
+      "r": "USA",
+      "kw": [
+        "Nvidia"
+      ]
+    },
+    {
+      "t": "AMZN",
+      "n": "Amazon",
+      "k": "Aktien",
+      "r": "USA",
+      "kw": [
+        "Amazon"
+      ]
+    },
+    {
+      "t": "GOOGL",
+      "n": "Alphabet",
+      "k": "Aktien",
+      "r": "USA",
+      "kw": [
+        "Alphabet",
+        "Google"
+      ]
+    },
+    {
+      "t": "META",
+      "n": "Meta",
+      "k": "Aktien",
+      "r": "USA",
+      "kw": [
+        "Meta Platforms",
+        "Facebook",
+        "Meta "
+      ]
+    },
+    {
+      "t": "TSLA",
+      "n": "Tesla",
+      "k": "Aktien",
+      "r": "USA",
+      "kw": [
+        "Tesla"
+      ]
+    },
+    {
+      "t": "AVGO",
+      "n": "Broadcom",
+      "k": "Aktien",
+      "r": "USA",
+      "kw": [
+        "Broadcom"
+      ]
+    },
+    {
+      "t": "JPM",
+      "n": "JPMorgan",
+      "k": "Aktien",
+      "r": "USA",
+      "kw": [
+        "JPMorgan",
+        "JP Morgan"
+      ]
+    },
+    {
+      "t": "LLY",
+      "n": "Eli Lilly",
+      "k": "Aktien",
+      "r": "USA",
+      "kw": [
+        "Eli Lilly",
+        "Lilly"
+      ]
+    },
+    {
+      "t": "XOM",
+      "n": "ExxonMobil",
+      "k": "Aktien",
+      "r": "USA",
+      "kw": [
+        "Exxon"
+      ]
+    },
+    {
+      "t": "TSM",
+      "n": "TSMC",
+      "k": "Aktien",
+      "r": "Taiwan",
+      "kw": [
+        "TSMC",
+        "Taiwan Semiconductor"
+      ]
+    },
+    {
+      "t": "ASML.AS",
+      "n": "ASML",
+      "k": "Aktien",
+      "r": "Niederlande",
+      "kw": [
+        "ASML"
+      ]
+    },
+    {
+      "t": "SAP.DE",
+      "n": "SAP",
+      "k": "Aktien",
+      "r": "Deutschland",
+      "kw": [
+        "SAP"
+      ]
+    },
+    {
+      "t": "SIE.DE",
+      "n": "Siemens",
+      "k": "Aktien",
+      "r": "Deutschland",
+      "kw": [
+        "Siemens"
+      ]
+    },
+    {
+      "t": "ALV.DE",
+      "n": "Allianz",
+      "k": "Aktien",
+      "r": "Deutschland",
+      "kw": [
+        "Allianz"
+      ]
+    },
+    {
+      "t": "DTE.DE",
+      "n": "Deutsche Telekom",
+      "k": "Aktien",
+      "r": "Deutschland",
+      "kw": [
+        "Telekom"
+      ]
+    },
+    {
+      "t": "RHM.DE",
+      "n": "Rheinmetall",
+      "k": "Aktien",
+      "r": "Deutschland",
+      "kw": [
+        "Rheinmetall"
+      ]
+    },
+    {
+      "t": "MBG.DE",
+      "n": "Mercedes-Benz",
+      "k": "Aktien",
+      "r": "Deutschland",
+      "kw": [
+        "Mercedes"
+      ]
+    },
+    {
+      "t": "BAS.DE",
+      "n": "BASF",
+      "k": "Aktien",
+      "r": "Deutschland",
+      "kw": [
+        "BASF"
+      ]
+    },
+    {
+      "t": "MC.PA",
+      "n": "LVMH",
+      "k": "Aktien",
+      "r": "Frankreich",
+      "kw": [
+        "LVMH"
+      ]
+    },
+    {
+      "t": "AIR.PA",
+      "n": "Airbus",
+      "k": "Aktien",
+      "r": "Frankreich",
+      "kw": [
+        "Airbus"
+      ]
+    },
+    {
+      "t": "NOVO-B.CO",
+      "n": "Novo Nordisk",
+      "k": "Aktien",
+      "r": "Dänemark",
+      "kw": [
+        "Novo Nordisk",
+        "Wegovy"
+      ]
+    },
+    {
+      "t": "NESN.SW",
+      "n": "Nestlé",
+      "k": "Aktien",
+      "r": "Schweiz",
+      "kw": [
+        "Nestlé",
+        "Nestle"
+      ]
+    },
+    {
+      "t": "7203.T",
+      "n": "Toyota",
+      "k": "Aktien",
+      "r": "Japan",
+      "kw": [
+        "Toyota"
+      ]
+    },
+    {
+      "t": "0700.HK",
+      "n": "Tencent",
+      "k": "Aktien",
+      "r": "China",
+      "kw": [
+        "Tencent"
+      ]
+    },
+    {
+      "t": "BABA",
+      "n": "Alibaba",
+      "k": "Aktien",
+      "r": "China",
+      "kw": [
+        "Alibaba"
+      ]
+    }
   ],
   "feeds": [
-    {"n": "CNBC Top News", "u": "https://www.cnbc.com/id/100003114/device/rss/rss.html", "l": "en", "r": "USA"},
-    {"n": "CNBC Wirtschaft", "u": "https://www.cnbc.com/id/20910258/device/rss/rss.html", "l": "en", "r": "USA"},
-    {"n": "CNBC Finanzen", "u": "https://www.cnbc.com/id/10000664/device/rss/rss.html", "l": "en", "r": "USA"},
-    {"n": "MarketWatch Top", "u": "https://feeds.content.dowjones.io/public/rss/mw_topstories", "l": "en", "r": "USA"},
-    {"n": "MarketWatch Pulse", "u": "https://feeds.content.dowjones.io/public/rss/mw_marketpulse", "l": "en", "r": "USA"},
-    {"n": "WSJ Märkte", "u": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain", "l": "en", "r": "USA"},
-    {"n": "WSJ Wirtschaft", "u": "https://feeds.content.dowjones.io/public/rss/socialeconomyfeed", "l": "en", "r": "USA"},
-    {"n": "Yahoo Finance", "u": "https://finance.yahoo.com/news/rssindex", "l": "en", "r": "USA"},
-    {"n": "Investing.com", "u": "https://www.investing.com/rss/news.rss", "l": "en", "r": "Global"},
-    {"n": "Seeking Alpha Market Currents", "u": "https://seekingalpha.com/market_currents.xml", "l": "en", "r": "USA"},
-    {"n": "Financial Times", "u": "https://www.ft.com/rss/home", "l": "en", "r": "UK"},
-    {"n": "BBC Business", "u": "https://feeds.bbci.co.uk/news/business/rss.xml", "l": "en", "r": "UK"},
-    {"n": "The Guardian Business", "u": "https://www.theguardian.com/uk/business/rss", "l": "en", "r": "UK"},
-    {"n": "Nikkei Asia", "u": "https://asia.nikkei.com/rss/feed/nar", "l": "en", "r": "Asien"},
-    {"n": "South China Morning Post Business", "u": "https://www.scmp.com/rss/92/feed", "l": "en", "r": "Asien"},
-    {"n": "Economic Times Markets", "u": "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms", "l": "en", "r": "Indien"},
-    {"n": "CoinDesk", "u": "https://www.coindesk.com/arc/outboundfeeds/rss/", "l": "en", "r": "Global"},
-    {"n": "US-Notenbank Fed", "u": "https://www.federalreserve.gov/feeds/press_all.xml", "l": "en", "r": "USA"},
-    {"n": "EZB Presse", "u": "https://www.ecb.europa.eu/rss/press.html", "l": "en", "r": "Europa"},
-    {"n": "tagesschau Wirtschaft", "u": "https://www.tagesschau.de/wirtschaft/index~rss2.xml", "l": "de", "r": "Deutschland"},
-    {"n": "Handelsblatt Finanzen", "u": "https://www.handelsblatt.com/contentexport/feed/finanzen", "l": "de", "r": "Deutschland"},
-    {"n": "Handelsblatt Schlagzeilen", "u": "https://www.handelsblatt.com/contentexport/feed/schlagzeilen", "l": "de", "r": "Deutschland"},
-    {"n": "FAZ Finanzen", "u": "https://www.faz.net/rss/aktuell/finanzen/", "l": "de", "r": "Deutschland"},
-    {"n": "FAZ Wirtschaft", "u": "https://www.faz.net/rss/aktuell/wirtschaft/", "l": "de", "r": "Deutschland"},
-    {"n": "Spiegel Wirtschaft", "u": "https://www.spiegel.de/wirtschaft/index.rss", "l": "de", "r": "Deutschland"},
-    {"n": "n-tv Börse", "u": "https://www.n-tv.de/wirtschaft/boerse/rss", "l": "de", "r": "Deutschland"},
-    {"n": "manager magazin Finanzen", "u": "https://www.manager-magazin.de/finanzen/index.rss", "l": "de", "r": "Deutschland"},
-    {"n": "finanzen.net News", "u": "https://www.finanzen.net/rss/news", "l": "de", "r": "Deutschland"},
-    {"n": "Google News: Börse (DE)", "u": "https://news.google.com/rss/search?q=B%C3%B6rse+OR+Aktien+OR+DAX+when:2d&hl=de&gl=DE&ceid=DE:de", "l": "de", "r": "Deutschland"},
-    {"n": "Google News: Konjunktur (DE)", "u": "https://news.google.com/rss/search?q=Konjunktur+OR+Inflation+OR+Zinsen+when:2d&hl=de&gl=DE&ceid=DE:de", "l": "de", "r": "Deutschland"},
-    {"n": "Google News: Stock market (US)", "u": "https://news.google.com/rss/search?q=stock+market+OR+stocks+when:2d&hl=en-US&gl=US&ceid=US:en", "l": "en", "r": "USA"},
-    {"n": "Google News: Economy (US)", "u": "https://news.google.com/rss/search?q=economy+OR+inflation+OR+Fed+when:2d&hl=en-US&gl=US&ceid=US:en", "l": "en", "r": "USA"},
-    {"n": "Google News: Markets (UK)", "u": "https://news.google.com/rss/search?q=markets+OR+FTSE+when:2d&hl=en-GB&gl=GB&ceid=GB:en", "l": "en", "r": "UK"},
-    {"n": "Google News: Asia markets", "u": "https://news.google.com/rss/search?q=Asia+markets+OR+Nikkei+OR+%22Hang+Seng%22+when:2d&hl=en-SG&gl=SG&ceid=SG:en", "l": "en", "r": "Asien"},
-    {"n": "Google News: Business (IN)", "u": "https://news.google.com/rss/search?q=Sensex+OR+Nifty+when:2d&hl=en-IN&gl=IN&ceid=IN:en", "l": "en", "r": "Indien"},
-    {"n": "Google News: Business (Global)", "u": "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-US&gl=US&ceid=US:en", "l": "en", "r": "Global"},
-    {"n": "Google News: Wirtschaft (Global DE)", "u": "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=de&gl=DE&ceid=DE:de", "l": "de", "r": "Deutschland"}
+    {
+      "n": "CNBC Top News",
+      "u": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+      "l": "en",
+      "r": "USA"
+    },
+    {
+      "n": "CNBC Wirtschaft",
+      "u": "https://www.cnbc.com/id/20910258/device/rss/rss.html",
+      "l": "en",
+      "r": "USA"
+    },
+    {
+      "n": "CNBC Finanzen",
+      "u": "https://www.cnbc.com/id/10000664/device/rss/rss.html",
+      "l": "en",
+      "r": "USA"
+    },
+    {
+      "n": "MarketWatch Top",
+      "u": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+      "l": "en",
+      "r": "USA"
+    },
+    {
+      "n": "MarketWatch Pulse",
+      "u": "https://feeds.content.dowjones.io/public/rss/mw_marketpulse",
+      "l": "en",
+      "r": "USA"
+    },
+    {
+      "n": "WSJ Märkte",
+      "u": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
+      "l": "en",
+      "r": "USA"
+    },
+    {
+      "n": "WSJ Wirtschaft",
+      "u": "https://feeds.content.dowjones.io/public/rss/socialeconomyfeed",
+      "l": "en",
+      "r": "USA"
+    },
+    {
+      "n": "Yahoo Finance",
+      "u": "https://finance.yahoo.com/rss/topstories",
+      "l": "en",
+      "r": "USA"
+    },
+    {
+      "n": "Investing.com",
+      "u": "https://www.investing.com/rss/news.rss",
+      "l": "en",
+      "r": "Global"
+    },
+    {
+      "n": "Seeking Alpha Market Currents",
+      "u": "https://seekingalpha.com/market_currents.xml",
+      "l": "en",
+      "r": "USA"
+    },
+    {
+      "n": "Financial Times",
+      "u": "https://www.ft.com/rss/home",
+      "l": "en",
+      "r": "UK"
+    },
+    {
+      "n": "BBC Business",
+      "u": "https://feeds.bbci.co.uk/news/business/rss.xml",
+      "l": "en",
+      "r": "UK"
+    },
+    {
+      "n": "The Guardian Business",
+      "u": "https://www.theguardian.com/business/rss",
+      "l": "en",
+      "r": "UK"
+    },
+    {
+      "n": "Nikkei Asia",
+      "u": "https://asia.nikkei.com/rss/feed/nar",
+      "l": "en",
+      "r": "Asien"
+    },
+    {
+      "n": "South China Morning Post Business",
+      "u": "https://www.scmp.com/rss/92/feed",
+      "l": "en",
+      "r": "Asien"
+    },
+    {
+      "n": "Economic Times Markets",
+      "u": "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms",
+      "l": "en",
+      "r": "Indien"
+    },
+    {
+      "n": "CoinDesk",
+      "u": "https://www.coindesk.com/arc/outboundfeeds/rss/?outputType=xml",
+      "l": "en",
+      "r": "Global"
+    },
+    {
+      "n": "US-Notenbank Fed",
+      "u": "https://www.federalreserve.gov/feeds/press_all.xml",
+      "l": "en",
+      "r": "USA"
+    },
+    {
+      "n": "EZB Presse",
+      "u": "https://www.ecb.europa.eu/rss/press.html",
+      "l": "en",
+      "r": "Europa"
+    },
+    {
+      "n": "tagesschau Wirtschaft",
+      "u": "https://www.tagesschau.de/wirtschaft/index~rss2.xml",
+      "l": "de",
+      "r": "Deutschland"
+    },
+    {
+      "n": "Handelsblatt (via Google News)",
+      "u": "https://news.google.com/rss/search?q=site:handelsblatt.com+when:2d&hl=de&gl=DE&ceid=DE:de",
+      "l": "de",
+      "r": "Deutschland"
+    },
+    {
+      "n": "FAZ (via Google News)",
+      "u": "https://news.google.com/rss/search?q=site:faz.net+Wirtschaft+OR+Finanzen+OR+B%C3%B6rse+when:2d&hl=de&gl=DE&ceid=DE:de",
+      "l": "de",
+      "r": "Deutschland"
+    },
+    {
+      "n": "Spiegel Wirtschaft",
+      "u": "https://www.spiegel.de/wirtschaft/index.rss",
+      "l": "de",
+      "r": "Deutschland"
+    },
+    {
+      "n": "n-tv Börse",
+      "u": "https://www.n-tv.de/wirtschaft/boerse/rss",
+      "l": "de",
+      "r": "Deutschland"
+    },
+    {
+      "n": "manager magazin Finanzen",
+      "u": "https://www.manager-magazin.de/finanzen/index.rss",
+      "l": "de",
+      "r": "Deutschland"
+    },
+    {
+      "n": "finanzen.net (via Google News)",
+      "u": "https://news.google.com/rss/search?q=site:finanzen.net+when:2d&hl=de&gl=DE&ceid=DE:de",
+      "l": "de",
+      "r": "Deutschland"
+    },
+    {
+      "n": "Google News: Börse (DE)",
+      "u": "https://news.google.com/rss/search?q=B%C3%B6rse+OR+Aktien+OR+DAX+when:2d&hl=de&gl=DE&ceid=DE:de",
+      "l": "de",
+      "r": "Deutschland"
+    },
+    {
+      "n": "Google News: Konjunktur (DE)",
+      "u": "https://news.google.com/rss/search?q=Konjunktur+OR+Inflation+OR+Zinsen+when:2d&hl=de&gl=DE&ceid=DE:de",
+      "l": "de",
+      "r": "Deutschland"
+    },
+    {
+      "n": "Google News: Stock market (US)",
+      "u": "https://news.google.com/rss/search?q=stock+market+OR+stocks+when:2d&hl=en-US&gl=US&ceid=US:en",
+      "l": "en",
+      "r": "USA"
+    },
+    {
+      "n": "Google News: Economy (US)",
+      "u": "https://news.google.com/rss/search?q=economy+OR+inflation+OR+Fed+when:2d&hl=en-US&gl=US&ceid=US:en",
+      "l": "en",
+      "r": "USA"
+    },
+    {
+      "n": "Google News: Markets (UK)",
+      "u": "https://news.google.com/rss/search?q=markets+OR+FTSE+when:2d&hl=en-GB&gl=GB&ceid=GB:en",
+      "l": "en",
+      "r": "UK"
+    },
+    {
+      "n": "Google News: Asia markets",
+      "u": "https://news.google.com/rss/search?q=Asia+markets+OR+Nikkei+OR+%22Hang+Seng%22+when:2d&hl=en-SG&gl=SG&ceid=SG:en",
+      "l": "en",
+      "r": "Asien"
+    },
+    {
+      "n": "Google News: Business (IN)",
+      "u": "https://news.google.com/rss/search?q=Sensex+OR+Nifty+when:2d&hl=en-IN&gl=IN&ceid=IN:en",
+      "l": "en",
+      "r": "Indien"
+    },
+    {
+      "n": "Google News: Business (Global)",
+      "u": "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-US&gl=US&ceid=US:en",
+      "l": "en",
+      "r": "Global"
+    },
+    {
+      "n": "Google News: Wirtschaft (Global DE)",
+      "u": "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=de&gl=DE&ceid=DE:de",
+      "l": "de",
+      "r": "Deutschland"
+    },
+    {
+      "n": "Börse Online / WiWo / Capital (via Google News)",
+      "u": "https://news.google.com/rss/search?q=site:boerse-online.de+OR+site:wiwo.de+OR+site:capital.de+when:2d&hl=de&gl=DE&ceid=DE:de",
+      "l": "de",
+      "r": "Deutschland"
+    },
+    {
+      "n": "Google News: Reuters Business",
+      "u": "https://news.google.com/rss/search?q=site:reuters.com+business+OR+markets+when:2d&hl=en-US&gl=US&ceid=US:en",
+      "l": "en",
+      "r": "Global"
+    },
+    {
+      "n": "Google News: Bloomberg Markets",
+      "u": "https://news.google.com/rss/search?q=site:bloomberg.com+markets+when:2d&hl=en-US&gl=US&ceid=US:en",
+      "l": "en",
+      "r": "Global"
+    }
   ],
   "macro": [
-    {"id": "DGS10", "n": "US-Rendite 10 Jahre (%)"},
-    {"id": "DGS2", "n": "US-Rendite 2 Jahre (%)"},
-    {"id": "T10Y2Y", "n": "US-Zinskurve 10J minus 2J (Prozentpunkte)"},
-    {"id": "BAMLH0A0HYM2", "n": "US-Hochzins-Risikoaufschlag (%)"},
-    {"id": "FEDFUNDS", "n": "US-Leitzins Fed Funds (%)"},
-    {"id": "ECBDFR", "n": "EZB-Einlagenzins (%)"},
-    {"id": "CPIAUCSL", "n": "US-Verbraucherpreise (Index)", "yoy": true},
-    {"id": "CP0000EZ19M086NEST", "n": "Eurozone-Verbraucherpreise HVPI (Index)", "yoy": true},
-    {"id": "UNRATE", "n": "US-Arbeitslosenquote (%)"},
-    {"id": "DCOILBRENTEU", "n": "Brent-Ölpreis (USD)"},
-    {"id": "STLFSI4", "n": "Finanzstress-Index St. Louis Fed"}
+    {
+      "id": "DGS10",
+      "n": "US-Rendite 10 Jahre (%)"
+    },
+    {
+      "id": "DGS2",
+      "n": "US-Rendite 2 Jahre (%)"
+    },
+    {
+      "id": "T10Y2Y",
+      "n": "US-Zinskurve 10J minus 2J (Prozentpunkte)"
+    },
+    {
+      "id": "BAMLH0A0HYM2",
+      "n": "US-Hochzins-Risikoaufschlag (%)"
+    },
+    {
+      "id": "FEDFUNDS",
+      "n": "US-Leitzins Fed Funds (%)"
+    },
+    {
+      "id": "ECBDFR",
+      "n": "EZB-Einlagenzins (%)"
+    },
+    {
+      "id": "CPIAUCSL",
+      "n": "US-Verbraucherpreise (Index)",
+      "yoy": true
+    },
+    {
+      "id": "CP0000EZ19M086NEST",
+      "n": "Eurozone-Verbraucherpreise HVPI (Index)",
+      "yoy": true
+    },
+    {
+      "id": "UNRATE",
+      "n": "US-Arbeitslosenquote (%)"
+    },
+    {
+      "id": "DCOILBRENTEU",
+      "n": "Brent-Ölpreis (USD)"
+    },
+    {
+      "id": "STLFSI4",
+      "n": "Finanzstress-Index St. Louis Fed"
+    }
   ]
 }
